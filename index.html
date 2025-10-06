@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Граница Правды</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=VT323&display=swap" rel="stylesheet">
+    <style>
+      body {
+        /* Base font for non-display elements if needed */
+        font-family: 'Cutive Mono', monospace;
+        position: relative;
+        overflow: hidden;
+      }
+       body.effects-enabled::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)"/></svg>');
+        opacity: 0.05;
+        z-index: 1000;
+        pointer-events: none;
+        animation: noise 0.2s infinite;
+      }
+
+      body.effects-enabled::after {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background: repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0px, rgba(0,0,0,0.35) 1px, transparent 1px, transparent 3px);
+        z-index: 1001;
+        pointer-events: none;
+        animation: scanlines 50s linear infinite;
+      }
+      
+      body.effects-enabled #root {
+        box-shadow: inset 0 0 10em 2em rgba(0,0,0,0.7);
+        animation: flicker 0.15s infinite;
+      }
+      
+      @keyframes flicker {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.98; }
+      }
+
+      @keyframes scanlines {
+        from { background-position: 0 0; }
+        to { background-position: 0 100vh; }
+      }
+
+
+      @keyframes noise {
+        0%, 100% { transform: translate(0, 0); }
+        10% { transform: translate(-1%, -1%); }
+        20% { transform: translate(1%, 1%); }
+        30% { transform: translate(-2%, 2%); }
+        40% { transform: translate(2%, -2%); }
+        50% { transform: translate(-1%, 2%); }
+        60% { transform: translate(2%, -1%); }
+        70% { transform: translate(-2%, 1%); }
+        80% { transform: translate(1%, -2%); }
+        90% { transform: translate(-1%, 1%); }
+      }
+
+      .font-display {
+        font-family: 'VT323', monospace;
+      }
+      /* Custom scrollbar for the retro feel */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #283141;
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: #5a6477;
+        border: 2px solid #283141;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: #f3d994;
+      }
+      
+      #orientation-blocker {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: #283141;
+        color: #f3d994;
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      #orientation-blocker .message {
+        font-family: 'VT323', monospace;
+        font-size: 1.5rem;
+        padding: 1rem;
+      }
+      #orientation-blocker svg {
+         width: 5rem;
+         height: 5rem;
+         margin: 0 auto 1rem;
+         animation: rotate-anim 2.5s infinite ease-in-out;
+         stroke: #f3d994;
+      }
+
+      @keyframes rotate-anim {
+          0% { transform: rotate(0deg); }
+          50% { transform: rotate(-90deg); }
+          100% { transform: rotate(-90deg); }
+      }
+
+      @media only screen and (max-width: 900px) and (orientation: landscape) {
+        #root {
+          display: none;
+        }
+        #orientation-blocker {
+          display: flex;
+        }
+      }
+    </style>
+
+<link rel="stylesheet" href="/index.css">
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-DQURKv3Y.js"></script>
+</head>
+  <body class="bg-[#283141] text-[#f3d994] font-display effects-enabled">
+    <div id="root"></div>
+    <div id="orientation-blocker">
+        <div class="message">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+          </svg>
+          <p>Пожалуйста, поверните устройство в портретный режим.</p>
+        </div>
+      </div>
+  </body>
+</html>
